@@ -1,3 +1,4 @@
+_G.ToryJoystickAllowsSink = true
 pcall(function()
 loadstring(game:HttpGet("https://raw.githubusercontent.com/Jskfhggjxu/My-Script/refs/heads/main/%E9%98%B2%E9%80%8F%E9%80%BB%E8%BE%91.lua"))()
 end)
@@ -168,7 +169,27 @@ local absPos = JoystickArea.AbsolutePosition
 local absSize = JoystickArea.AbsoluteSize
 if input.Position.X >= absPos.X and input.Position.X <= absPos.X + absSize.X and
 input.Position.Y >= absPos.Y and input.Position.Y <= absPos.Y + absSize.Y then
-if gameProcessed then return end
+if gameProcessed then
+local okHit, hitObjs = pcall(function()
+return playerGui:GetGuiObjectsAtPosition(input.Position.X, input.Position.Y)
+end)
+local allowSink = false
+if okHit and hitObjs then
+for _, obj in ipairs(hitObjs) do
+local interactive = false
+if obj:IsA("GuiButton") then
+interactive = obj.Visible and obj.Active
+else
+interactive = obj.Active == true
+end
+if interactive then
+allowSink = (obj.Name == "ToryAntiPassSinkButton")
+break
+end
+end
+end
+if not allowSink then return end
+end
 dragging = true
 touchInput = input
 startPos = Vector2.new(input.Position.X, input.Position.Y)
