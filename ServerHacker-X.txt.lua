@@ -204,7 +204,6 @@ rl.Weld.C1 = CFrame.new(0, 1, 0)
 -------------------------------------------------------
 ArtificialHB = Instance.new("BindableEvent")
 ArtificialHB.Name = "Heartbeat"
--- [FIX] 原来的 script:WaitForChild("Heartbeat") 已删除：在多数执行器里 script 是 nil
 
 frame = 1 / 60
 tf = 0
