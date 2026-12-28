@@ -615,17 +615,15 @@ local function ServerAdmin()
     
     
     
-    ArtificialHB = Instance.new("BindableEvent", script)
+    ArtificialHB = Instance.new("BindableEvent")
     ArtificialHB.Name = "ArtificialHB"
-    
-    script:WaitForChild("ArtificialHB")
     
     frame = Frame_Speed
     tf = 0
     allowframeloss = false
     tossremainder = false
     lastframe = tick()
-    script.ArtificialHB:Fire()
+    ArtificialHB:Fire()
     
     game:GetService("RunService").Heartbeat:connect(function(s, p)
     	tf = tf + s
@@ -1451,7 +1449,7 @@ local function ServerAdmin()
                                             foundHandle:BreakJoints()
                                             foundHandle.CanCollide = false
                                             foundHandle.Massless = true
-                                            setupSafety(foundHandle) -- [防掉落] 绑定约束兜底
+                                            setupSafety(foundHandle)
                                             
                                             config.Activated = true
                                             
@@ -1572,7 +1570,6 @@ local function ServerAdmin()
                         end
                     end)
                 end)
-                print("Server admin accessory sync running")
     		end
     	end)
     end
@@ -2101,7 +2098,6 @@ local function ServerAdmin()
         	BMUSIC.Playing = PLAYING
         	BMUSIC.EmitterSize = 50
         	if BMUSIC.Parent ~= RootPart then
-        		print("Fixing music")
         		BMUSIC = IT("Sound",RootPart)
         		BMUSIC.SoundId = SONGID
         		BMUSIC.Looped = true
