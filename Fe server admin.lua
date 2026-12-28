@@ -1324,11 +1324,12 @@ local function ServerAdmin()
     			Rooted = false
     			task.spawn(function()
                     local ScreenConfigs = {
-                        { MeshID = "139838579317536", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(0, 0, 0) },
-                        { MeshID = "139838579317536", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(0, 0, 0) },
-                        { MeshID = "139838579317536", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(0, 0, 0) },
-                        { MeshID = "139838579317536", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(0, 0, 0) }
+                        { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(0), math.rad(5), math.rad(90)) },
+                        { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) },
+                        { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) },
+                        { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) }
                     }
+                    if getgenv then getgenv().ServerAdminScreenConfigs = ScreenConfigs end
                 
                     local RockConfigs = {}
                     for i = 1, 13 do
@@ -1343,6 +1344,7 @@ local function ServerAdmin()
                     local RunService = game:GetService("RunService")
                     
                     local ActiveScreenSync = {}
+                    if getgenv then getgenv().ServerAdminScreenSync = ActiveScreenSync end
                     local ActiveRockSync = {}
                     
                     local UsedScreenTargets = {} 
@@ -1456,7 +1458,8 @@ local function ServerAdmin()
                                             table.insert(ActiveScreenSync, {
                                                 HatHandle = foundHandle,
                                                 TargetPart = targetPart,
-                                                Offset = config.Offset
+                                                Offset = config.Offset,
+                                                Config = config
                                             })
                                         end
                                     end
@@ -1518,7 +1521,7 @@ local function ServerAdmin()
                             local target = syncData.TargetPart
                             
                             if hat and hat.Parent and target and target.Parent then
-                                local targetCF = target.CFrame * syncData.Offset
+                                local targetCF = target.CFrame * ((syncData.Config and syncData.Config.Offset) or syncData.Offset)
                                 hat.CFrame = targetCF
                                 local saPos = hat:FindFirstChild("SyncAlignPos")
                                 if saPos then saPos.Position = targetCF.Position end
@@ -3269,7 +3272,7 @@ PermanentReanimation.MouseButton1Click:Connect(function()
         
         local args = {
         	"cmd",
-        	"-gh 115500024733286 115500024733286 115500024733286 115500024733286"
+        	"-gh 14931315861 14931315861 14931315861 14931315861"
         }
         game:GetService("ReplicatedStorage"):WaitForChild("01_server"):FireServer(unpack(args))
         wait(2)
