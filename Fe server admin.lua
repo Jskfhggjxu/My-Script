@@ -1327,7 +1327,11 @@ local function ServerAdmin()
                         { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) },
                         { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) },
                         { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) },
-                        { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) }
+                        { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) },
+                        { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) * CFrame.Angles(math.rad(0), math.rad(180), math.rad(0)) },
+                        { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) * CFrame.Angles(math.rad(0), math.rad(180), math.rad(0)) },
+                        { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) * CFrame.Angles(math.rad(0), math.rad(180), math.rad(0)) },
+                        { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) * CFrame.Angles(math.rad(0), math.rad(180), math.rad(0)) }
                     }
                     if getgenv then getgenv().ServerAdminScreenConfigs = ScreenConfigs end
                 
@@ -1407,16 +1411,15 @@ local function ServerAdmin()
                         end
                     end)
                 
-                    local function findScreenTargetPart(config)
+                    local function findScreenTargetPart(config, index)
+                        local screens = {}
                         for _, subChild in pairs(character:GetDescendants()) do
                             if subChild.Name == config.TargetPartName and subChild:IsA("BasePart") then
-                                if not UsedScreenTargets[subChild] then
-                                    UsedScreenTargets[subChild] = true
-                                    return subChild
-                                end
+                                table.insert(screens, subChild)
                             end
                         end
-                        return nil
+                        if #screens == 0 then return nil end
+                        return screens[((index - 1) % #screens) + 1]
                     end
                 
                 
@@ -1424,7 +1427,7 @@ local function ServerAdmin()
                         while #ActiveScreenSync < #ScreenConfigs do
                             if not ResetDetector.Connected then return end
                             
-                            for _, config in pairs(ScreenConfigs) do
+                            for idx, config in ipairs(ScreenConfigs) do
                                 if not config.Activated then
                                     local foundHandle = nil
                                     
@@ -1444,7 +1447,7 @@ local function ServerAdmin()
                                     end
                                     
                                     if foundHandle then
-                                        local targetPart = findScreenTargetPart(config)
+                                        local targetPart = findScreenTargetPart(config, idx)
                                         if targetPart then
                                             UsedHats[foundHandle] = true 
                                             
@@ -1775,7 +1778,12 @@ local function ServerAdmin()
         					end
         				end
         				ROCK.Transparency = 1
-        				Debris:AddItem(ROCK,5)
+        				if KILL == true then
+        					ROCK.CFrame = CF(RootPart.Position) * CF(0, -5, 0)
+        					Debris:AddItem(ROCK, 0.3)
+        				else
+        					Debris:AddItem(ROCK, 5)
+        				end
         			end))
         			wait(0.05)
         		end
@@ -3274,7 +3282,7 @@ PermanentReanimation.MouseButton1Click:Connect(function()
         
         local args = {
         	"cmd",
-        	"-gh 14931315861 14931315861 14931315861 14931315861"
+        	"-gh 14931315861 14931315861 14931315861 14931315861 14931315861 14931315861 14931315861 14931315861"
         }
         game:GetService("ReplicatedStorage"):WaitForChild("01_server"):FireServer(unpack(args))
         wait(2)

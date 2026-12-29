@@ -17,16 +17,16 @@ local KEYS = {"px","py","pz","rx","ry","rz"}
 local LABELS = {"P.X","P.Y","P.Z","R.X","R.Y","R.Z"}
 
 local W = 232
-local H = 236
+local H = 260
 local HEAD_H = 24
 local TAB_Y = 27
 local TAB_H = 22
-local ROW_Y = 52
+local ROW_Y = 76
 local ROW_H = 20
 local ROW_GAP = 2
 
 local state = {}
-for i = 1, 4 do
+for i = 1, 8 do
     state[i] = {}
 end
 
@@ -115,11 +115,13 @@ minCorner.CornerRadius = UDim.new(0, 5)
 minCorner.Parent = minBtn
 
 local tabs = {}
-for i = 1, 4 do
+for i = 1, 8 do
     local b = Instance.new("TextButton")
     b.Name = "Tab" .. i
+    local col = (i - 1) % 4
+    local row = math.floor((i - 1) / 4)
     b.Size = UDim2.new(0.25, -5, 0, TAB_H)
-    b.Position = UDim2.new((i - 1) * 0.25, 3, 0, TAB_Y)
+    b.Position = UDim2.new(col * 0.25, 3, 0, TAB_Y + row * (TAB_H + 2))
     b.BackgroundColor3 = Color3.fromRGB(48, 55, 70)
     b.AutoButtonColor = true
     b.Font = Enum.Font.GothamBold
@@ -145,7 +147,7 @@ local function fmt(key, v)
 end
 
 local function refresh()
-    for i = 1, 4 do
+    for i = 1, 8 do
         tabs[i].BackgroundColor3 = (i == curHat) and Color3.fromRGB(70, 120, 200) or Color3.fromRGB(48, 55, 70)
     end
     local st = state[curHat] or {}
@@ -316,7 +318,7 @@ end)
 
 copyBtn.MouseButton1Click:Connect(function()
     local lines = {}
-    for i = 1, 4 do
+    for i = 1, 8 do
         local st = state[i]
         if st then
             table.insert(lines, string.format(
@@ -386,14 +388,14 @@ do
     end)
 end
 
-for i = 1, 4 do
+for i = 1, 8 do
     tabs[i].MouseButton1Click:Connect(function()
         curHat = i
         refresh()
     end)
 end
 
-for i = 1, 4 do
+for i = 1, 8 do
     local st = state[i]
     st.px, st.py, st.pz = 0, 0, 0
     st.rx, st.ry, st.rz = 0, 0, 0
@@ -407,7 +409,7 @@ task.spawn(function()
         if cfgs then
             if not seeded then
                 seeded = true
-                for i = 1, 4 do
+                for i = 1, 8 do
                     local cfg = cfgs[i]
                     local st = state[i]
                     if cfg and cfg.Offset then
@@ -421,7 +423,7 @@ task.spawn(function()
             end
             if cfgs ~= lastCfg then
                 lastCfg = cfgs
-                for i = 1, 4 do applyOffset(i) end
+                for i = 1, 8 do applyOffset(i) end
             end
         end
         task.wait(0.35)
