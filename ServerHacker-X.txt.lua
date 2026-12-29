@@ -88,7 +88,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/Jskfhggjxu/My-Script/
 end)
 local args = {
 	"cmd",
-	"-gh 110547096233249 110547096233249 110547096233249 110547096233249 110547096233249 110547096233249"
+	"-gh 14818420044 14818420044 14818420044 14818420044 14818420044 14818420044"
 }
 game:GetService("ReplicatedStorage"):WaitForChild("01_server"):FireServer(unpack(args))
 wait(3)
@@ -3339,16 +3339,16 @@ task.spawn(function()
     local HRP = Character:WaitForChild("HumanoidRootPart", 10)
     if not HRP then return end
 
-    local TEXTURE_ID = "106203239820737"
+    local TEXTURE_ID = "12560927630"
     local ANCHOR_HANDLE = false
 
     local NetlessConfig = {
-        { PartName = "part1", HideThres = 0.99, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(0), math.rad(-180), math.rad(0)) },
-        { PartName = "part2", HideThres = 0.99, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(0), math.rad(-180), math.rad(0)) },
-        { PartName = "part3", HideThres = 0.99, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(0), math.rad(-180), math.rad(0)) },
-        { PartName = "part1", HideThres = 0.99, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(0), math.rad(-180), math.rad(0)) * CFrame.Angles(math.rad(0), math.rad(180), math.rad(0)) },
-        { PartName = "part2", HideThres = 0.99, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(0), math.rad(-180), math.rad(0)) * CFrame.Angles(math.rad(0), math.rad(180), math.rad(0)) },
-        { PartName = "part3", HideThres = 0.99, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(0), math.rad(-180), math.rad(0)) * CFrame.Angles(math.rad(0), math.rad(180), math.rad(0)) },
+        { PartName = "part1", HideThres = 0.99, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(90), math.rad(0), math.rad(0)) },
+        { PartName = "part2", HideThres = 0.99, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(90), math.rad(0), math.rad(0)) },
+        { PartName = "part3", HideThres = 0.99, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(90), math.rad(0), math.rad(0)) },
+        { PartName = "part1", HideThres = 0.99, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(90), math.rad(0), math.rad(0)) * CFrame.Angles(math.rad(0), math.rad(0), math.rad(180)) },
+        { PartName = "part2", HideThres = 0.99, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(90), math.rad(0), math.rad(0)) * CFrame.Angles(math.rad(0), math.rad(0), math.rad(180)) },
+        { PartName = "part3", HideThres = 0.99, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(90), math.rad(0), math.rad(0)) * CFrame.Angles(math.rad(0), math.rad(0), math.rad(180)) },
     }
 
     local function autoRenameScreens()
