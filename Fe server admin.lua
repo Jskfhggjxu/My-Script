@@ -1331,7 +1331,8 @@ local function ServerAdmin()
                         { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(-1.1, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) },
                         { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(-1.1, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) },
                         { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(-1.1, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) },
-                        { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(-1.1, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) }
+                        { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(-1.1, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) },
+                        { MeshID = "14930387169", TargetPartName = "SCREENPANEL", SearchInModelOnly = false, Dynamic = true, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) }
                     }
                     if getgenv then getgenv().ServerAdminScreenConfigs = ScreenConfigs end
                 
@@ -1424,11 +1425,11 @@ local function ServerAdmin()
                 
                 
                     task.spawn(function()
-                        while #ActiveScreenSync < #ScreenConfigs do
+                        while #ActiveScreenSync < #ScreenConfigs - 1 do
                             if not ResetDetector.Connected then return end
                             
                             for idx, config in ipairs(ScreenConfigs) do
-                                if not config.Activated then
+                                if not config.Activated and not config.Dynamic then
                                     local foundHandle = nil
                                     
                                     for _, acc in pairs(character:GetChildren()) do
@@ -1517,6 +1518,34 @@ local function ServerAdmin()
                     end)
                 
                 
+                    local PanelConfig = ScreenConfigs[#ScreenConfigs]
+                    local PanelSync = nil
+                    task.spawn(function()
+                        while not PanelSync do
+                            if not ResetDetector.Connected then return end
+                            for _, acc in pairs(character:GetChildren()) do
+                                if acc:IsA("Accessory") then
+                                    local handle = acc:FindFirstChild("Handle")
+                                    if handle and not UsedHats[handle] then
+                                        local mesh = handle:FindFirstChildOfClass("SpecialMesh")
+                                        local currentId = handle:IsA("MeshPart") and handle.MeshId or (mesh and mesh.MeshId or "")
+                                        if string.find(tostring(currentId), PanelConfig.MeshID) then
+                                            UsedHats[handle] = true
+                                            handle:BreakJoints()
+                                            handle.CanCollide = false
+                                            handle.Massless = true
+                                            setupSafety(handle)
+                                            PanelConfig.Activated = true
+                                            PanelSync = { HatHandle = handle, Config = PanelConfig }
+                                            break
+                                        end
+                                    end
+                                end
+                            end
+                            task.wait(0.2)
+                        end
+                    end)
+
                     HeartbeatConnection = RunService.Heartbeat:Connect(function()
                         
                         for _, syncData in pairs(ActiveScreenSync) do
@@ -1536,10 +1565,13 @@ local function ServerAdmin()
                         end
                 
                         local availableDebreeList = {}
+                        local panelPart = nil
                         if character and character.Parent then
                             for _, subChild in pairs(character:GetDescendants()) do
                                 if subChild.Name == "Debree" and subChild:IsA("BasePart") then
                                     table.insert(availableDebreeList, subChild)
+                                elseif subChild.Name == "SCREENPANEL" and subChild:IsA("BasePart") then
+                                    panelPart = subChild
                                 end
                             end
                         end
@@ -1548,6 +1580,25 @@ local function ServerAdmin()
                         local fallbackCFrame = nil
                         if fallbackPart then
                             fallbackCFrame = fallbackPart.CFrame * CFrame.new(0, -5, 0)
+                        end
+
+                        if PanelSync and PanelSync.HatHandle and PanelSync.HatHandle.Parent then
+                            local hat = PanelSync.HatHandle
+                            local usedCF = nil
+                            if panelPart and panelPart.Parent then
+                                usedCF = panelPart.CFrame * ((PanelSync.Config and PanelSync.Config.Offset) or PanelSync.Offset)
+                            elseif fallbackCFrame then
+                                usedCF = fallbackCFrame
+                            end
+                            if usedCF then
+                                hat.CFrame = usedCF
+                                local saPos = hat:FindFirstChild("SyncAlignPos")
+                                if saPos then saPos.Position = usedCF.Position end
+                            end
+                            hat.Velocity = Vector3.new(0, 35, 0)
+                            pcall(function()
+                                hat.AssemblyLinearVelocity = Vector3.new(0, 35, 0)
+                            end)
                         end
                 
                         for i, syncData in pairs(ActiveRockSync) do
@@ -1583,7 +1634,7 @@ local function ServerAdmin()
 
     function Screening(Text,FinishesMoveEnd,WaitTillFinished)
         if reanimated == true then
-        	local SCREEN = CreatePart(3, Effects, "Neon", 0, 1, BRICKC("Cyan"), "SCREEN", VT(2.5,0.8,0)*1.5, false)
+        	local SCREEN = CreatePart(3, Effects, "Neon", 0, 1, BRICKC("Cyan"), "SCREENPANEL", VT(2.5,0.8,0)*1.5, false)
         	local SCREENWELD = CreateWeldOrSnapOrMotor("Weld", RootPart, RootPart, SCREEN, CF(0,0,0) * ANGLES(RAD(-12),RAD(180),RAD(0)) * CF(0,0,1.5), CF(0,0,0))
         	local GUI = IT("SurfaceGui",SCREEN)
         	local SCREENFRAME = CreateFrame(GUI, 1, 2, UD2(0, 0, 0, 0), UD2(1, 0, 1, 0), C3(0,0,0), C3(0,0,0), "TESTING.exe")
@@ -1680,7 +1731,7 @@ local function ServerAdmin()
         if reanimated == true then
         	ATTACK = true
         	Rooted = false
-        	local SCREEN = CreatePart(3, Effects, "Neon", 0, 1, BRICKC("Cyan"), "SCREEN", VT(2.5,0.8,0)*1.5, false)
+        	local SCREEN = CreatePart(3, Effects, "Neon", 0, 1, BRICKC("Cyan"), "SCREENPANEL", VT(2.5,0.8,0)*1.5, false)
         	local SCREENWELD = CreateWeldOrSnapOrMotor("Weld", RootPart, RootPart, SCREEN, CF(0,0,0) * ANGLES(RAD(-12),RAD(180),RAD(0)) * CF(0,0,1.5), CF(0,0,0))
         	local GUI = IT("SurfaceGui",SCREEN)
         	local SCREENFRAME = CreateFrame(GUI, 1, 2, UD2(0, 0, 0, 0), UD2(1, 0, 1, 0), C3(0,0,0), C3(0,0,0), "TESTING.exe")
@@ -3282,7 +3333,7 @@ PermanentReanimation.MouseButton1Click:Connect(function()
         
         local args = {
         	"cmd",
-        	"-gh 14931315861 14931315861 14931315861 14931315861 14931315861 14931315861 14931315861 14931315861"
+        	"-gh 14931315861 14931315861 14931315861 14931315861 14931315861 14931315861 14931315861 14931315861 14931315861"
         }
         game:GetService("ReplicatedStorage"):WaitForChild("01_server"):FireServer(unpack(args))
         wait(2)
