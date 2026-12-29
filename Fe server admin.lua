@@ -1324,14 +1324,14 @@ local function ServerAdmin()
     			Rooted = false
     			task.spawn(function()
                     local ScreenConfigs = {
-                        { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) },
-                        { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) },
-                        { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) },
-                        { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) },
-                        { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) * CFrame.Angles(math.rad(0), math.rad(180), math.rad(0)) },
-                        { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) * CFrame.Angles(math.rad(0), math.rad(180), math.rad(0)) },
-                        { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) * CFrame.Angles(math.rad(0), math.rad(180), math.rad(0)) },
-                        { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) * CFrame.Angles(math.rad(0), math.rad(180), math.rad(0)) }
+                        { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(1.2, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) },
+                        { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(1.2, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) },
+                        { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(1.2, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) },
+                        { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(1.2, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) },
+                        { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(-1.1, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) },
+                        { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(-1.1, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) },
+                        { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(-1.1, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) },
+                        { MeshID = "14930387169", TargetPartName = "SCREEN", SearchInModelOnly = false, Offset = CFrame.new(-1.1, 0, 0) * CFrame.Angles(math.rad(0), math.rad(10), math.rad(90)) }
                     }
                     if getgenv then getgenv().ServerAdminScreenConfigs = ScreenConfigs end
                 
